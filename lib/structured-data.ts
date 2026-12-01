@@ -1,4 +1,4 @@
-import { business } from '../content/business.ts';
+import { business, founderName, foundingYear } from '../content/business.ts';
 import { packages } from '../content/packages.ts';
 import { absoluteUrl } from './paths.ts';
 
@@ -34,25 +34,24 @@ export function businessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     name: business.name,
-    description: business.introduction,
+    description: business.description,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    founder: {
-      '@type': 'Person',
-      name: 'Mara Ellison',
-      jobTitle: 'Photographer',
-    },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: `${business.address.studio}, ${business.address.street}`,
-      addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    areaServed: business.serviceArea,
-    openingHoursSpecification,
+    ...(founderName ? { founder: { '@type': 'Person', name: founderName, jobTitle: 'Photographer' } } : {}),
+    ...(/^\d{4}$/.test(foundingYear) ? { foundingDate: foundingYear } : {}),
+    ...(business.address ? {
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: business.address.street,
+        addressLocality: business.address.city,
+        ...(business.address.region ? { addressRegion: business.address.region } : {}),
+        ...(business.address.postalCode ? { postalCode: business.address.postalCode } : {}),
+        addressCountry: business.address.country,
+      },
+    } : {}),
+    ...(business.serviceArea ? { areaServed: business.serviceArea } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     makesOffer,
   };
 }

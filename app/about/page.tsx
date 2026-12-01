@@ -8,12 +8,13 @@ import {
   StudioVisitSection,
   TeamLineSection,
 } from '../../components/about-sections';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Meet Mara Ellison and Theo Vance of Silver Frame Photography—darkroom-trained photographers beside the Grove Arcade in Asheville.',
+    'Meet the photographers and explore their approach to natural light, studio portraits and hand-finished prints.',
   alternates: { canonical: absoluteUrl('/about/') },
 };
 
@@ -29,7 +30,7 @@ export default function AboutPage() {
         }
       >
         <p>
-          Two photographers, a north-facing bay on Battery Park Avenue, and a habit of judging
+          Two photographers, a fondness for north-facing windows, and a habit of judging
           every frame as if it will end up printed on fibre paper.
         </p>
       </AboutHero>
@@ -42,8 +43,7 @@ export default function AboutPage() {
           to settle—still shapes every wedding, portrait and commercial job we take on.
         </p>
         <p>
-          She began photographing full time in 2016 and opened Studio 4 across from the Grove
-          Arcade three years later. In 2022, Theo Vance joined as second photographer and retoucher,
+          She began photographing full time and opened a studio three years later. In 2022, Theo Vance joined as second photographer and retoucher,
           bringing ten years of kitchen pacing to busy wedding receptions and still-house shoots.
         </p>
       </StoryColumn>
@@ -81,9 +81,9 @@ export default function AboutPage() {
       <MilestonesStrip eyebrow="Studio roll" heading="From first roll to 140th wedding" />
 
       <StudioVisitSection
-        eyebrow="Visit the studio"
+        eyebrow={business.address ? 'Visit the studio' : 'Studio enquiries'}
         heading="Consultations, print viewings and studio portraits"
-        ctaLabel="Enquire about a studio visit"
+        ctaLabel={business.address ? 'Enquire about a studio visit' : 'Send an enquiry'}
       />
     </>
   );

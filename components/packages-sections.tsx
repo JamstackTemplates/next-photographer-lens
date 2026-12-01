@@ -276,7 +276,7 @@ export function AddOnsStrip({
 
         {/* Negative strip on desktop, vertical list on mobile */}
         <div className="hidden md:block">
-          <NegativeStrip edgeLabel="ADD-ONS ▸ SILVER FRAME 400">
+          <NegativeStrip edgeLabel="ADD-ONS ▸ FILM 400">
             {addOns.map((item, i) => (
               <div
                 key={item.id}

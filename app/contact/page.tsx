@@ -14,7 +14,7 @@ import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
 import { TimeZoneNote } from '../../components/time-zone-note';
-import { business } from '../../content/business';
+import { business, studioHours, studioLocality } from '../../content/business';
 import { mapDirectionsUrl, mapSearchUrl } from '../../lib/maps';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
@@ -65,7 +65,7 @@ export default function ContactPage() {
                     <a className="text-link font-medium" href={`mailto:${business.email}`}>
                       {business.email}
                     </a>{' '}
-                    and Mara will reply within two working days.
+                    and we’ll reply within two working days.
                   </p>
                 </div>
               )}
@@ -112,7 +112,7 @@ export default function ContactPage() {
                   <PhoneIcon size={20} className="shrink-0 text-mark" />
                   <a
                     className="text-link"
-                    href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                    href={business.phoneHref}
                   >
                     {business.phone}
                   </a>
@@ -123,85 +123,54 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Studio hours (door sign) + Address, directions & optional Google Map */}
-      <section className="mat-board-surface relative">
-        <ExposureRulerBorder label="GROVE ARCADE · BATTERY PARK AVENUE · EASTERN TIME" />
-        <div className="wrap grid gap-10 py-14 sm:py-18 lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)]">
-          {/* Studio hours + darkroom door sign */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-2.5">
-              <ClockIcon size={20} className="text-mark" />
-              <h2 className="font-serif text-3xl text-ink">Studio hours</h2>
+      {(studioHours.length > 0 || business.address || business.serviceArea) && (
+        <section className="mat-board-surface relative">
+          <ExposureRulerBorder label={studioLocality.toUpperCase() || 'STUDIO INFORMATION'} />
+          <div className={'wrap grid gap-10 py-14 sm:py-18 ' + (business.address ? 'lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)]' : '')}>
+            <div className="space-y-6">
+              {studioHours.length > 0 && (
+                <>
+                  <div className="flex items-center gap-2.5">
+                    <ClockIcon size={20} className="text-mark" />
+                    <h2 className="font-serif text-3xl text-ink">Studio hours</h2>
+                  </div>
+                  <OpenBadge hours={business.hours} variant="door-sign" />
+                  <dl className="divide-y divide-line/70 border-y border-line text-sm">
+                    {studioHours.map(({ label, value }) => (
+                      <div key={label} className="flex justify-between gap-4 py-3">
+                        <dt className="font-narrow font-semibold tracking-[0.08em] text-muted uppercase">{label}</dt>
+                        <dd className="text-ink">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <TimeZoneNote />
+                </>
+              )}
+
+              {business.address && (
+                <div className="border-t border-line/70 pt-5">
+                  <p className="eyebrow">Find the studio</p>
+                  <address className="mt-2.5 flex items-start gap-2.5 text-base not-italic text-ink">
+                    <MapPinIcon size={20} className="mt-0.5 shrink-0 text-mark" />
+                    <span>{business.name}<br />{business.address.formatted}</span>
+                  </address>
+                  {business.directions && <p className="mt-2 text-sm text-muted">{business.directions}</p>}
+                  <p className="mt-4 flex flex-wrap gap-5 font-narrow text-xs font-semibold tracking-[0.12em] uppercase">
+                    <a href={mapSearchUrl(business.mapQuery)} target="_blank" rel="noreferrer" className="text-link">Open in Google Maps</a>
+                    <a href={mapDirectionsUrl(business.mapQuery)} target="_blank" rel="noreferrer" className="text-link">Get directions</a>
+                  </p>
+                </div>
+              )}
+              {business.serviceArea && <p className="text-sm text-muted">Serving {business.serviceArea}. {business.travelNote}</p>}
             </div>
-
-            <OpenBadge hours={business.hours} variant="door-sign" />
-
-            <dl className="divide-y divide-line/70 border-y border-line text-sm">
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="font-narrow font-semibold tracking-[0.08em] text-muted uppercase">
-                  Tuesday – Friday
-                </dt>
-                <dd className="text-ink">10:00 – 18:00</dd>
+            {business.address && (
+              <div className="window-mat p-3">
+                <GoogleMap address={business.mapQuery} title={'Map showing ' + business.name} />
               </div>
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="font-narrow font-semibold tracking-[0.08em] text-muted uppercase">
-                  Saturday
-                </dt>
-                <dd className="text-ink">10:00 – 14:00</dd>
-              </div>
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="font-narrow font-semibold tracking-[0.08em] text-muted uppercase">
-                  Sunday – Monday
-                </dt>
-                <dd className="text-muted">Closed (weddings &amp; shoots on location)</dd>
-              </div>
-            </dl>
-            <TimeZoneNote />
-
-            <div className="border-t border-line/70 pt-5">
-              <p className="eyebrow">Find the studio</p>
-              <p className="mt-2.5 flex items-start gap-2.5 text-base text-ink">
-                <MapPinIcon size={20} className="mt-0.5 shrink-0 text-mark" />
-                <span>
-                  {business.name}
-                  <br />
-                  {business.address.formatted}
-                </span>
-              </p>
-              <p className="mt-2 text-sm text-muted">{business.directions}.</p>
-              <p className="mt-2 text-sm text-muted">
-                Serving {business.serviceArea}. {business.travelNote}
-              </p>
-              <p className="mt-4 flex flex-wrap gap-5 font-narrow text-xs font-semibold tracking-[0.12em] uppercase">
-                <a
-                  href={mapSearchUrl(business.mapQuery)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-link"
-                >
-                  Open in Google Maps
-                </a>
-                <a
-                  href={mapDirectionsUrl(business.mapQuery)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-link"
-                >
-                  Get directions
-                </a>
-              </p>
-            </div>
+            )}
           </div>
-
-          {/* Optional keyless Google Map querying Grove Arcade, Asheville, NC */}
-          <div className="window-mat p-3">
-            <GoogleMap
-              address={business.mapQuery}
-              title="Map showing Grove Arcade beside Silver Frame Photography in Asheville, NC"
-            />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

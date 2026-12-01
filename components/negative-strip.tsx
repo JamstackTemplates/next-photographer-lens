@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
  * Scrolls horizontally on narrow screens while keeping sprocket rails visible.
  */
 export function NegativeStrip({
-  edgeLabel = 'SILVER FRAME 400 ▸ 14A',
+  edgeLabel = 'FILM 400 ▸ 14A',
   fullGridOnDesktop = false,
   children,
   className = '',

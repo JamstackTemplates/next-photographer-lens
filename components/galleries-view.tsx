@@ -133,7 +133,7 @@ export function GalleriesView() {
       <div className="sticky top-[5.1rem] z-30 border-y border-darkroom-line bg-zone-0 text-darkroom-ink no-print">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 py-2.5">
           <span aria-hidden="true" className="hidden font-edge text-[13px] text-mark sm:inline">
-            SILVER FRAME 400 ▸ INDEX
+            FILM 400 ▸ INDEX
           </span>
 
           <div role="group" aria-label="Filter galleries by category" className="flex flex-wrap items-center gap-1.5">

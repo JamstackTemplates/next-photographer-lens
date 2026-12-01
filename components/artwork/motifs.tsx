@@ -117,7 +117,7 @@ export function WindowMatCornerArt({ className = '' }: { className?: string }) {
       <div className="aspect-[4/3] w-full overflow-hidden border border-line/70 bg-zone-1">
         <img
           src={asset('/prints/packages-hero.jpg')}
-          alt="Archival linen wedding album beside bevelled museum window mats framing a Blue Ridge print, steel straightedge ruler and grease pencil"
+          alt="Archival linen wedding album beside bevelled museum window mats framing a mountain print, steel straightedge ruler and grease pencil"
           className="block h-full w-full object-cover"
         />
       </div>

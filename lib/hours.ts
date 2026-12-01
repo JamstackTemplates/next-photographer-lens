@@ -20,6 +20,26 @@ export interface StudioStatus {
   nextDay?: string;
 }
 
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid opening hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 
@@ -67,7 +87,7 @@ function localTimeParts(timeZone: string, now: Date): { index: number; current: 
 /** Browser callers supply the clock; build/static views never compute current availability. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
   const fallback = 'See opening hours';
-  if (!timeZone) return fallback;
+  if (!timeZone || !hours.length) return fallback;
   validateHours(hours);
   const local = localTimeParts(timeZone, now);
   if (!local) return fallback;
@@ -87,8 +107,8 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
 
 /** Studio-specific live status for Contact and footer badges. */
 export function studioStatus(hours: readonly OpeningHours[], timeZone: string, now = new Date()): StudioStatus {
-  const fallback: StudioStatus = { open: false, label: 'Studio hours, Eastern Time' };
-  if (!timeZone) return fallback;
+  const fallback: StudioStatus = { open: false, label: 'See studio hours' };
+  if (!timeZone || !hours.length) return fallback;
   validateHours(hours);
   const local = localTimeParts(timeZone, now);
   if (!local) return fallback;
@@ -108,7 +128,7 @@ export function studioStatus(hours: readonly OpeningHours[], timeZone: string, n
         return {
           open: false,
           nextDay,
-          label: `Closed today — weddings on location · opens ${nextDay} at ${openTime}`,
+          label: `Closed today · opens ${nextDay} at ${openTime}`,
         };
       }
       return {
@@ -119,5 +139,32 @@ export function studioStatus(hours: readonly OpeningHours[], timeZone: string, n
     }
   }
 
-  return { open: false, label: 'Closed today — weddings on location' };
+  return { open: false, label: 'Closed today' };
+}
+
+/** Consecutive days sharing the same hours, for compact summaries such as the footer. */
+export interface HoursGroup {
+  /** Short label such as "Mon–Wed" or "Sat". */
+  label: string;
+  /** "08:30–18:00", or "Closed". */
+  value: string;
+}
+
+export function groupHours(hours: readonly OpeningHours[]): HoursGroup[] {
+  if (!hours.length) return [];
+
+  const ordered = DAYS.map(day => hours.find(entry => entry.day === day) ?? { day });
+  const valueOf = (entry: OpeningHours) => entry.opens && entry.closes ? `${entry.opens}–${entry.closes}` : 'Closed';
+  const short = (day: Day) => day.slice(0, 3);
+  const groups: { first: Day; last: Day; value: string }[] = [];
+  for (const entry of ordered) {
+    const value = valueOf(entry);
+    const previous = groups.at(-1);
+    if (previous && previous.value === value) previous.last = entry.day;
+    else groups.push({ first: entry.day, last: entry.day, value });
+  }
+  return groups.map(group => ({
+    label: group.first === group.last ? short(group.first) : `${short(group.first)}–${short(group.last)}`,
+    value: group.value,
+  }));
 }

@@ -1,8 +1,9 @@
-import { business } from '../content/business';
+import { business, filmStock, studioHours, studioLocality } from '../content/business';
 import { DarkroomOpticsBackdrop } from './artwork/borders';
 import { ZoneScaleBar } from './artwork/motifs';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
+import { StudioWordmark } from './site-header';
 
 export function SiteFooter() {
   return (
@@ -13,38 +14,39 @@ export function SiteFooter() {
 
       <div className="wrap relative z-10 pt-14 pb-10">
         {/* Three narrow gallery-label columns */}
-        <div className="grid gap-10 border-b border-darkroom-line pb-12 md:grid-cols-3">
+        <div className={`grid gap-10 border-b border-darkroom-line pb-12 ${business.hours.length ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           {/* Column 1: Studio & address */}
           <div className="space-y-2.5 text-sm">
             <p className="font-narrow text-xs font-semibold tracking-[0.14em] text-darkroom-muted uppercase">
               Studio
             </p>
             <p className="text-darkroom-ink">{business.name}</p>
-            <p className="text-darkroom-muted">
-              {business.address.studio}, {business.address.street}
-              <br />
-              {business.address.city}, {business.address.region} {business.address.postalCode}
-            </p>
-            <p className="text-xs text-darkroom-muted">{business.directions}</p>
+            {business.address && (
+              <>
+                <address className="text-darkroom-muted not-italic">{business.address.formatted}</address>
+                {business.directions && <p className="text-xs text-darkroom-muted">{business.directions}</p>}
+              </>
+            )}
           </div>
 
-          {/* Column 2: Hours & live status */}
-          <div className="space-y-2.5 text-sm">
-            <p className="font-narrow text-xs font-semibold tracking-[0.14em] text-darkroom-muted uppercase">
-              Studio hours
-            </p>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-darkroom-ink">
-              <dt className="text-darkroom-muted">Tue–Fri</dt>
-              <dd>10:00–18:00</dd>
-              <dt className="text-darkroom-muted">Sat</dt>
-              <dd>10:00–14:00</dd>
-              <dt className="text-darkroom-muted">Sun–Mon</dt>
-              <dd className="text-darkroom-muted">Closed (on location)</dd>
-            </dl>
-            <p className="pt-1 text-xs text-darkroom-ink">
-              <OpenBadge hours={business.hours} />
-            </p>
-          </div>
+          {studioHours.length > 0 && (
+            <div className="space-y-2.5 text-sm">
+              <p className="font-narrow text-xs font-semibold tracking-[0.14em] text-darkroom-muted uppercase">
+                Studio hours
+              </p>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-darkroom-ink">
+                {studioHours.map(({ label, value }) => (
+                  <div key={label} className="contents">
+                    <dt className="text-darkroom-muted">{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="pt-1 text-xs text-darkroom-ink">
+                <OpenBadge hours={business.hours} />
+              </p>
+            </div>
+          )}
 
           {/* Column 3: Contact & links */}
           <div className="space-y-2.5 text-sm">
@@ -62,7 +64,7 @@ export function SiteFooter() {
             {business.phone ? (
               <p>
                 <a
-                  href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                  href={business.phoneHref}
                   className="text-darkroom-muted hover:text-darkroom-ink"
                 >
                   {business.phone}
@@ -81,14 +83,14 @@ export function SiteFooter() {
         {/* Oversized wordmark set in Zone II on the darkroom band */}
         <p
           aria-hidden="true"
-          className="mt-8 select-none font-serif text-[clamp(3.2rem,11vw,8.5rem)] leading-[0.9] tracking-tight text-zone-2"
+          className="mt-8 select-none font-serif text-[clamp(3.2rem,11vw,8.5rem)] leading-[0.9] wrap-anywhere tracking-tight text-zone-2"
         >
-          Silver <em className="italic">Frame</em>
+          <StudioWordmark />
         </p>
 
         {/* Edge-print credit line */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-darkroom-line/70 pt-5 font-edge text-[13px] text-darkroom-muted">
-          <span>SILVER FRAME 400 ▸ ASHEVILLE NC ▸ {business.serviceArea.toUpperCase()}</span>
+          <span>{[filmStock, studioLocality.toUpperCase(), business.serviceArea.toUpperCase()].filter(Boolean).join(' ▸ ')}</span>
           <span title="Made with love by jamstacks.net">
             with <span role="img" aria-label="love">❤️</span>{' '}
             <a className="text-darkroom-ink no-underline hover:underline" href="https://jamstacks.net">

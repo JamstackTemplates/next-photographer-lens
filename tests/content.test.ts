@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { business, validateBusiness } from '../content/business.ts';
+import { business, founderName, foundingYear, validateBusiness } from '../content/business.ts';
 import { diary, diaryUpdated, validateDiary } from '../content/diary.ts';
 import {
   galleries,
@@ -127,10 +127,15 @@ test('computed starting prices and ProfessionalService schema stay derived from 
 
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'ProfessionalService');
-  assert.equal(schema.founder['@type'], 'Person');
-  assert.equal(schema.founder.name, 'Mara Ellison');
-  assert.equal(schema.founder.jobTitle, 'Photographer');
-  assert.equal(schema.openingHoursSpecification.length, 5);
+  assert.equal(schema.name, business.name);
+  assert.equal(schema.description, business.description);
+  assert.equal(schema.founder?.name, founderName || undefined);
+  assert.equal(schema.founder?.jobTitle, founderName ? 'Photographer' : undefined);
+  assert.equal(schema.foundingDate, /^\d{4}$/.test(foundingYear) ? foundingYear : undefined);
+  assert.equal(schema.address?.streetAddress, business.address?.street);
+  assert.equal(schema.areaServed, business.serviceArea || undefined);
+  const openDays = business.hours.filter(day => day.opens && day.closes);
+  assert.equal(schema.openingHoursSpecification?.length, openDays.length || undefined);
   assert.deepEqual(
     schema.makesOffer.map(o => o.price),
     packages.map(p => p.priceFrom),

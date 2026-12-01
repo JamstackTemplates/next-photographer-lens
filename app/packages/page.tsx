@@ -40,7 +40,7 @@ export default function PackagesPage() {
       <WeddingPlacards
         eyebrow="Weddings & elopements"
         heading="Wedding packages"
-        note="Photographed across Asheville and the Blue Ridge Parkway, edited by hand with full print release."
+        note="Photographed in natural light and edited by hand, with full print release."
       />
 
       <PortraitLabels eyebrow="Studio & location" heading="Portrait sessions" />
@@ -59,12 +59,12 @@ export default function PackagesPage() {
           {
             question: 'How is a date held?',
             answer:
-              'Sending an enquiry starts the conversation and lets us check the 2027 diary, but it does not hold a date. Mara replies within two working days, and a date is held only once the studio sends written confirmation.',
+              'Sending an enquiry starts the conversation and lets us check the 2027 diary, but it does not hold a date. We reply within two working days, and a date is held only once the studio sends written confirmation.',
           },
           {
-            question: 'Do you travel outside Asheville?',
+            question: 'Do you travel for shoots?',
             answer:
-              'Yes. All Western North Carolina venues within an hour of Battery Park Avenue are included. Travel farther afield in the Southeast or beyond is available on enquiry, with mileage or lodging quoted plainly up front.',
+              'Yes. Tell us where your shoot will take place and we’ll set out any mileage or lodging costs in your quote.',
           },
           {
             question: 'How long does delivery take?',

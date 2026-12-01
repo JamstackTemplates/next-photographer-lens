@@ -108,7 +108,7 @@ export const packages: readonly Package[] = [
     photographers: 1,
     images: '40',
     delivery: '3 weeks',
-    includes: ['Home or park in Asheville', 'Online gallery', 'One 8×10 fibre print'],
+    includes: ['Home or park in the local area', 'Online gallery', 'One 8×10 fibre print'],
     availability: 'open',
   },
   {

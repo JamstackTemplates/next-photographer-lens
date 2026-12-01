@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, foundingYear, studioHoursSummary, studioLocality } from '../content/business';
 import { bagItems, milestones, team } from '../content/team';
 import {
   ApertureIrisBackdrop,
@@ -43,7 +43,11 @@ export function AboutHero({
           </div>
         </div>
       </div>
-      <ExposureRulerBorder label="STUDIO 4 · BATTERY PARK AVENUE · EST. 2016" />
+      <ExposureRulerBorder label={[
+        business.name.toUpperCase(),
+        studioLocality.toUpperCase(),
+        /^\d{4}$/.test(foundingYear) ? 'EST. ' + foundingYear : '',
+      ].filter(Boolean).join(' · ')} />
     </header>
   );
 }
@@ -247,16 +251,16 @@ export function StudioVisitSection({
         <div>
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">{heading}</h2>
-          <p className="mt-4 flex items-start gap-2.5 text-base text-ink">
-            <MapPinIcon size={20} className="mt-1 shrink-0 text-mark" />
-            <span>
-              {business.address.formatted}
-              <span className="mt-1 block text-sm text-muted">{business.directions}</span>
-            </span>
-          </p>
-          <p className="mt-3 text-sm text-muted">
-            Studio hours: Tue–Fri 10:00–18:00 · Sat 10:00–14:00 · {business.closedDaysNote}
-          </p>
+          {business.address && (
+            <p className="mt-4 flex items-start gap-2.5 text-base text-ink">
+              <MapPinIcon size={20} className="mt-1 shrink-0 text-mark" />
+              <span>
+                {business.address.formatted}
+                {business.directions && <span className="mt-1 block text-sm text-muted">{business.directions}</span>}
+              </span>
+            </p>
+          )}
+          {studioHoursSummary && <p className="mt-3 text-sm text-muted">Studio hours: {studioHoursSummary}</p>}
         </div>
         <div>
           <SiteLink href="/contact/" className="button">

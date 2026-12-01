@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, filmStock, foundingYear } from '../content/business';
 import { DIARY_STATUS_LABELS, diary, diaryUpdated, MONTH_SHORT_NAMES } from '../content/diary';
 import { galleries, type GalleryCategory, type PrintSceneKey } from '../content/galleries';
 import { formatUsd, packages, startingPriceForCategory } from '../content/packages';
@@ -30,7 +30,7 @@ type ChildrenProps = { children: ReactNode };
    -------------------------------------------------------------------------- */
 function HomeHeroRoot({ children }: ChildrenProps) {
   const heroAlt =
-    'Hand-printed silver-gelatin wedding photograph of a couple holding hands on a misty Blue Ridge overlook, mounted in a bevelled window mat and pegged to a darkroom drying wire';
+    'Hand-printed silver-gelatin wedding photograph of a couple holding hands on a misty overlook, mounted in a bevelled window mat and pegged to a darkroom drying wire';
 
   return (
     <section className="relative overflow-x-clip bg-bg pt-3 pb-12 sm:pt-5 lg:pt-6 lg:pb-14">
@@ -73,11 +73,11 @@ function HomeHeroRoot({ children }: ChildrenProps) {
               </div>
             </div>
             <div className="mt-2.5 flex items-center justify-between gap-2 px-1 text-muted">
-              <span aria-hidden="true" className="edge-code whitespace-nowrap text-[11px] sm:text-[13px]">
-                14A ▸ SILVER FRAME 400
+              <span aria-hidden="true" className="edge-code min-w-0 truncate text-[11px] sm:text-[13px]">
+                14A ▸ {filmStock}
               </span>
-              <span className="whitespace-nowrap font-narrow text-[11px] tracking-[0.12em] uppercase sm:text-xs">
-                Craggy Gardens · Blue Ridge Parkway
+              <span className="text-right font-narrow text-[11px] tracking-[0.12em] uppercase sm:text-xs">
+                Highland elopement · Silver-gelatin print
               </span>
             </div>
           </div>
@@ -85,7 +85,7 @@ function HomeHeroRoot({ children }: ChildrenProps) {
 
         {/* Left on desktop, bottom on mobile: oversized heading overlapping hero edge */}
         <div className="relative z-20 order-2 lg:order-1 lg:-mr-14 lg:py-6">
-          <p className="eyebrow hidden sm:block">Asheville · Western North Carolina</p>
+          <p className="eyebrow hidden sm:block">{business.serviceArea || "Wedding · Portrait · Commercial"}</p>
           {children}
 
           {/* Small pegged thumbnail of bottle-rimlight tilted off bottom-left on desktop */}
@@ -102,10 +102,13 @@ function HomeHeroRoot({ children }: ChildrenProps) {
   );
 }
 
-function HeroHeading({ children }: ChildrenProps) {
+function HeroHeading({ children }: { children: string }) {
+  const sentenceEnd = /[.!?]\s+/.exec(children);
+  const splitAt = sentenceEnd ? sentenceEnd.index + 1 : children.lastIndexOf(' ');
+
   return (
-    <h1 className="mt-2 font-serif text-[clamp(2.6rem,5.8vw,6rem)] leading-[0.93] tracking-tight text-ink">
-      {children}
+    <h1 className="mt-2 font-serif text-[clamp(2.6rem,5.8vw,6rem)] leading-[0.93] wrap-anywhere tracking-tight text-ink">
+      {splitAt > 0 ? <>{children.slice(0, splitAt)}{' '}<em className="italic">{children.slice(splitAt).trimStart()}</em></> : children}
     </h1>
   );
 }
@@ -542,7 +545,7 @@ export function DiaryStrip({
           </div>
         </div>
 
-        <NegativeStrip edgeLabel="2027 DIARY ▸ SILVER FRAME 400" fullGridOnDesktop>
+        <NegativeStrip edgeLabel={'2027 DIARY ▸ ' + filmStock} fullGridOnDesktop>
           {diary.map((entry, idx) => {
             const num = String(idx + 1).padStart(2, '0');
             const monthName = MONTH_SHORT_NAMES[idx];
@@ -625,9 +628,11 @@ export function BehindTheCamera({
         <div className="relative">
           <div className="flex flex-wrap items-center gap-3">
             <p className="eyebrow">{eyebrow}</p>
-            <span className="border border-line/80 bg-raised px-2.5 py-0.5 font-edge text-[11px] tracking-[0.12em] text-mark uppercase">
-              EST. 2016 · 140+ WEDDINGS
-            </span>
+            {/^\d{4}$/.test(foundingYear) && (
+              <span className="border border-line/80 bg-raised px-2.5 py-0.5 font-edge text-[11px] tracking-[0.12em] text-mark uppercase">
+                EST. {foundingYear}
+              </span>
+            )}
           </div>
           <blockquote className="mt-4 font-serif text-[clamp(1.85rem,3.6vw,2.9rem)] leading-[1.15] italic text-ink">
             “{quote}”
@@ -664,7 +669,7 @@ export function ClosingBand({
   return (
     <section className="relative overflow-hidden bg-bg pt-2 pb-16 sm:pb-24">
       <ZoneScaleBar />
-      <ContactSheetBorder stock="ENQUIRY COLOPHON · SILVER FRAME 400" className="mb-14 sm:mb-18" />
+      <ContactSheetBorder stock={'ENQUIRY COLOPHON · ' + filmStock} className="mb-14 sm:mb-18" />
       <ViewfinderBackdrop className="opacity-[0.04] dark:opacity-[0.065]" />
       <div className="wrap relative z-10 grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_13.5rem]">
         <div>

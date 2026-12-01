@@ -158,10 +158,10 @@ export const galleries: readonly Gallery[] = [
     category: 'portraits',
     title: 'Window light, north side',
     client: 'Studio sessions',
-    place: 'Battery Park Avenue studio',
+    place: 'Natural-light studio',
     season: '2025',
     story:
-      'Our north-facing bay on Battery Park Avenue gives steady, directional light from ten until late afternoon. No strobes—just a black wool drape, a wooden stool and forty-five unhurried minutes.',
+      'A north-facing window gives steady, directional light through the afternoon. No strobes—just a black wool drape, a wooden stool and forty-five unhurried minutes.',
     featured: true,
     frames: [
       {

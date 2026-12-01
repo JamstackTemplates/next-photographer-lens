@@ -57,7 +57,7 @@ export function PageHead({
           </div>
         ) : null}
       </div>
-      <ExposureRulerBorder label={edgeCode ? `SILVER FRAME 400 · ${edgeCode}` : 'SILVER FRAME 400'} />
+      <ExposureRulerBorder label={edgeCode ? `FILM 400 · ${edgeCode}` : 'FILM 400'} />
     </header>
   );
 }

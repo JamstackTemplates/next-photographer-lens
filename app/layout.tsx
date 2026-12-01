@@ -14,7 +14,7 @@ import { asset } from '../lib/paths';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const description = site.description || business.introduction;
+const description = site.description || business.description;
 const ogImage = asset('/og.png');
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: 'Silver Frame Photography — Weddings, Portraits and Commercial in Asheville, NC',
+        alt: business.name + ' — wedding, portrait and commercial photography',
       },
     ],
   },

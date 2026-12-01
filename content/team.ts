@@ -51,7 +51,7 @@ export const team: readonly TeamMember[] = [
 export const milestones: readonly Milestone[] = [
   { year: '2012', text: 'First roll developed at a community darkroom', edgeCode: '01A' },
   { year: '2016', text: 'Full time', edgeCode: '02A' },
-  { year: '2019', text: 'Studio opens on Battery Park Avenue', edgeCode: '03A' },
+  { year: '2019', text: 'Studio opens', edgeCode: '03A' },
   { year: '2022', text: 'Theo joins', edgeCode: '04A' },
   { year: '2025', text: '140th wedding', edgeCode: '05A' },
 ];

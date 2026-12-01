@@ -17,14 +17,15 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
+Jamstacks setup binds the public name, description and time zone in `site.config.json`.
+`content/business.ts` holds the reviewed headline, introduction, contact details, studio address,
+service area, opening schedule and founder details. Refresh the setup hashes after editing a reviewed file. When building a
 site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -75,7 +76,7 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## File ownership (Silver Frame Photography)
 
-- `content/business.ts`: studio identity, email, phone, address, directions, map query, hours, enquiry checklist.
+- `content/business.ts`: setup literals, derived studio contact and location details, and the enquiry checklist.
 - `content/galleries.ts`: galleries, featured flags (3–4), and 20 frames linked to `components/prints/registry.tsx`.
 - `content/packages.ts`: packages (`priceFrom`, availability, highlight) and add-ons; drives Home "Three rooms", `/packages/`, and JSON-LD `makesOffer`.
 - `content/diary.ts`: 2027 diary statuses (`2027-01`..`2027-12`) and static `diaryUpdated`.

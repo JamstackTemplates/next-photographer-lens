@@ -61,7 +61,7 @@ export function ExposureRulerBorder({
  * Contact-sheet film margin divider with frame counters and stock rebate marks.
  */
 export function ContactSheetBorder({
-  stock = 'SILVER FRAME 400 · ARCHIVAL FIBRE',
+  stock = 'FILM 400 · ARCHIVAL FIBRE',
   className = '',
 }: {
   stock?: string;
@@ -83,7 +83,7 @@ export function ContactSheetBorder({
             </span>
           ))}
         </div>
-        <span className="shrink-0 opacity-75">ASHEVILLE · NC</span>
+        <span className="shrink-0 opacity-75">35 MM</span>
       </div>
     </div>
   );

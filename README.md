@@ -19,7 +19,7 @@ All sample names, galleries, prices and studio details are fictitious. Local dev
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Studio name, email, phone, address, Grove Arcade directions, map query, hours and enquiry guidance |
+| `content/business.ts` | Homepage headline and introduction, contact details, studio address, service area, opening schedule and founder details |
 | `content/galleries.ts` | Six galleries, featured flags (3–4 featured), and 20 frames referencing `components/prints/registry.tsx` |
 | `content/packages.ts` | Wedding, portrait and commercial packages (`priceFrom`, availability, highlight) and add-ons; Home "Three rooms" prices and JSON-LD `makesOffer` derive from here |
 | `content/diary.ts` | Twelve 2027 diary months (`open` / `few-left` / `full`) and static `diaryUpdated` label |
@@ -34,7 +34,10 @@ All sample names, galleries, prices and studio details are fictitious. Local dev
 - **Update 2027 diary availability:** edit `diary` statuses and `diaryUpdated` in `content/diary.ts`.
 - **Update starting prices or availability:** edit `packages` or `addOns` in `content/packages.ts`. Home's "Three rooms", "Starting points", `/packages/` and schema `makesOffer` all update automatically on rebuild.
 - **Add or feature a gallery:** edit `galleries` in `content/galleries.ts` (3–4 galleries may be `featured: true`, and each frame's `scene` must exist in `components/prints/registry.tsx`).
-- **Edit page headlines or FAQs:** edit the corresponding `app/**/page.tsx` file directly.
+- **Edit the setup details:** the homepage headline, introduction and studio details live in
+  `content/business.ts`. Edit `openingSchedule` using intervals such as `Tu-Fr 10:00–18:00; Sa 10:00–14:00`.
+  Omit closed days or leave the schedule blank to hide hours. Edit name, description and time zone in `site.config.json`.
+- **Edit other page headlines or FAQs:** edit the corresponding `app/**/page.tsx` file directly.
 
 ## Self-hosted fonts & licences
 

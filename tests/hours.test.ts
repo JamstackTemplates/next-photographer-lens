@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { DAYS, openingLabel, studioStatus, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, openingLabel, parseOpeningHours, studioStatus, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const genericHours: OpeningHours[] = DAYS.map(day =>
   day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' },
 );
 const at = (date: string, zone = 'America/New_York') => openingLabel(genericHours, zone, new Date(date));
+const studioHours = parseOpeningHours('Tu-Fr 10:00–18:00; Sa 10:00–14:00');
 const studioAt = (date: string, zone = 'America/New_York') =>
-  studioStatus(business.hours, zone, new Date(date));
+  studioStatus(studioHours, zone, new Date(date));
 
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(at('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
@@ -17,7 +17,7 @@ test('opening inclusive, closing exclusive; business zone wins over visitor zone
   assert.equal(at('2026-11-17T14:00:00Z', 'Asia/Tokyo'), 'Closed · opens Wednesday at 09:00');
 });
 
-test('Silver Frame studio hours: Tue/Fri/Sat boundaries and Sun–Mon closed with next opening Tuesday', () => {
+test('Parsed studio hours: Tue/Fri/Sat boundaries and Sun–Mon closed with next opening Tuesday', () => {
   // Tuesday 2026-11-17 (EST, UTC-5): 09:59 closed, 10:00 open
   const tueBefore = studioAt('2026-11-17T14:59:00Z');
   assert.equal(tueBefore.open, false);
@@ -50,13 +50,13 @@ test('Silver Frame studio hours: Tue/Fri/Sat boundaries and Sun–Mon closed wit
   const sun = studioAt('2026-11-22T17:00:00Z');
   assert.equal(sun.open, false);
   assert.equal(sun.nextDay, 'Tuesday');
-  assert.match(sun.label, /Closed today — weddings on location/);
+  assert.match(sun.label, /Closed today/);
   assert.match(sun.label, /Tuesday at 10:00 am/);
 
   const mon = studioAt('2026-11-23T17:00:00Z');
   assert.equal(mon.open, false);
   assert.equal(mon.nextDay, 'Tuesday');
-  assert.match(mon.label, /Closed today — weddings on location/);
+  assert.match(mon.label, /Closed today/);
   assert.match(mon.label, /Tuesday at 10:00 am/);
 });
 
@@ -78,12 +78,14 @@ test('2026 DST changeovers in America/New_York (8 March & 1 November) preserve l
   assert.equal(studioAt('2026-11-03T15:00:00Z').open, true);
 
   // Missing/invalid zones stay neutral
-  assert.equal(studioAt('2026-11-17T15:00:00Z', '').label, 'Studio hours, Eastern Time');
-  assert.equal(studioAt('2026-11-17T15:00:00Z', 'Mars/Base').label, 'Studio hours, Eastern Time');
+  assert.equal(studioAt('2026-11-17T15:00:00Z', '').label, 'See studio hours');
+  assert.equal(studioAt('2026-11-17T15:00:00Z', 'Mars/Base').label, 'See studio hours');
 });
 
 test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
-  assert.doesNotThrow(() => validateHours(business.hours));
+  assert.doesNotThrow(() => validateHours(studioHours));
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(studioStatus([], 'Europe/London').label, 'See studio hours');
   for (const opens of ['24:00', '9:00', '18:00']) {
     assert.throws(
       () => validateHours(genericHours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))),

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { studioStatus, type OpeningHours, type StudioStatus } from '../lib/hours';
 import { site } from '../lib/site';
 
-/** Neutral static output ("Studio hours, Eastern Time"); browser refreshes in America/New_York every minute. */
+/** Neutral static output. The browser refreshes in the configured time zone every minute. */
 export function OpenBadge({
   hours,
   variant = 'inline',
@@ -15,13 +15,14 @@ export function OpenBadge({
   const [status, setStatus] = useState<StudioStatus | null>(null);
 
   useEffect(() => {
+    if (!site.timeZone || !hours.length) return;
     const update = () => setStatus(studioStatus(hours, site.timeZone));
     update();
     const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);
   }, [hours]);
 
-  const text = status ? status.label : 'Studio hours, Eastern Time';
+  const text = status ? status.label : 'See studio hours';
 
   if (variant === 'door-sign') {
     const isOpen = status?.open ?? false;
@@ -34,7 +35,7 @@ export function OpenBadge({
           }`}
         />
         <span className="font-narrow text-xs font-semibold tracking-[0.14em] uppercase text-darkroom-muted">
-          {status === null ? 'Studio' : isOpen ? 'Free · Open' : 'In use · Closed'}
+          {status === null ? 'Studio' : isOpen ? 'Open' : 'Closed'}
         </span>
         <span className="text-sm font-medium text-darkroom-ink">{text}</span>
       </div>

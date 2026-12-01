@@ -9,6 +9,7 @@ import {
   StartingPoints,
   ThreeRooms,
 } from '../components/home-sections';
+import { headline, introduction } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
@@ -21,13 +22,8 @@ export default function HomePage() {
     <>
       {/* 1. Hero (fibre paper) */}
       <HomeHero>
-        <HomeHero.Heading>
-          Pictures that hold the <em className="italic">light.</em>
-        </HomeHero.Heading>
-        <HomeHero.Lead>
-          Weddings, portraits and commercial work, photographed in the Blue Ridge and finished like
-          darkroom prints.
-        </HomeHero.Lead>
+        <HomeHero.Heading>{headline}</HomeHero.Heading>
+        <HomeHero.Lead>{introduction}</HomeHero.Lead>
         <HomeHero.Actions>
           <HomeHero.PrimaryAction>Enquire about your date</HomeHero.PrimaryAction>
           <HomeHero.SecondaryAction>See the galleries</HomeHero.SecondaryAction>
@@ -43,15 +39,15 @@ export default function HomePage() {
             numeral: '01',
             category: 'weddings',
             name: 'Weddings & elopements',
-            pitch: 'Full days and ridge-top elopements across the Blue Ridge, photographed calmly with natural light first.',
+            pitch: 'Full days and ridge-top elopements, photographed calmly with natural light first.',
             scene: 'ridge-vows',
-            sceneAlt: 'Couple exchanging vows on a misty Blue Ridge overlook',
+            sceneAlt: 'Couple exchanging vows on a misty overlook',
           },
           {
             numeral: '02',
             category: 'portraits',
             name: 'Portraits',
-            pitch: 'Unhurried sessions beside our north window on Battery Park Avenue, or on your own front porch.',
+            pitch: 'Unhurried sessions with soft window light, or on your own front porch.',
             scene: 'window-portrait',
             sceneAlt: 'Side-lit studio portrait beside a tall north window',
           },
@@ -135,13 +131,8 @@ export default function HomePage() {
         linkLabel="Meet Mara & Theo"
       >
         <p>
-          Mara Ellison learned in a community darkroom in 2012 and has photographed full time in
-          Western North Carolina since 2016. Second photographer Theo Vance joined the studio in
+          Mara Ellison learned in a community darkroom in 2012 and went on to photograph full time. Second photographer Theo Vance joined the studio in
           2022, bringing a line cook’s instinct for reading a crowded room.
-        </p>
-        <p>
-          We work from Studio 4 across Battery Park Avenue from the Grove Arcade—close to the
-          trails, the River Arts District and a steady north window.
         </p>
       </BehindTheCamera>
 

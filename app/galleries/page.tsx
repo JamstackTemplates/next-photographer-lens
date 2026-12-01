@@ -8,7 +8,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Galleries',
   description:
-    'Wedding, portrait and commercial photography galleries from Silver Frame Photography in Asheville, NC.',
+    'Explore wedding, portrait and commercial photography galleries, with stories and individual prints.',
   alternates: { canonical: absoluteUrl('/galleries/') },
 };
 

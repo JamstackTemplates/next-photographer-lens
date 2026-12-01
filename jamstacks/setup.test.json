@@ -1,0 +1,31 @@
+{
+  "domain": "elan-briar-photo.example",
+  "values": {
+    "name": "Élan & Briar Photography",
+    "description": "Documentary wedding coverage, relaxed family portraits and editorial product photography, with a focus on honest gestures and careful composition.",
+    "timeZone": "Europe/London",
+    "headline": "Life moves. Let it show.",
+    "introduction": "From the bustle of a reception to the quiet of a workshop, we make photographs that feel like being there.",
+    "email": "hello@elan-briar-photo.example",
+    "phone": "+44 131 496 0149",
+    "serviceArea": "Edinburgh, the Lothians & the Borders",
+    "address": {
+      "streetAddress": "Studio 2, 37 Kingfisher Court",
+      "addressLocality": "Edinburgh",
+      "addressRegion": "Scotland",
+      "postalCode": "EH3 6AB",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:00–16:30",
+      "tuesday": "09:00–16:30",
+      "wednesday": "11:00–19:00",
+      "thursday": "11:00–19:00",
+      "friday": "09:00–15:00",
+      "saturday": "",
+      "sunday": ""
+    },
+    "founderName": "Élise Hart",
+    "foundingYear": "2018"
+  }
+}
